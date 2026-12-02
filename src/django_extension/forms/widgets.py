@@ -2,8 +2,8 @@ from django import forms
 from django.contrib.admin.widgets import AutocompleteMixin
 
 __all__ = [
-    'AdminAutocompleteSelectWidget',
-    'AdminAutocompleteSelectMultipleWidget',
+    "AdminAutocompleteSelectWidget",
+    "AdminAutocompleteSelectMultipleWidget",
 ]
 
 from django.utils.safestring import mark_safe
@@ -13,7 +13,7 @@ from django.utils.safestring import mark_safe
 # Posted by rptmat57
 # Retrieved 2025-12-03, License - CC BY-SA 4.0
 class AdminAutocompleteSelectWidget(forms.Select):
-    url_name = '%s:autocomplete'
+    url_name = "%s:autocomplete"
 
     def __init__(self, choices=(), attrs=None):
         super().__init__(attrs=attrs)
@@ -29,12 +29,16 @@ class AdminAutocompleteSelectWidget(forms.Select):
         https://select2.org/configuration/data-attributes#nested-subkey-options
         """
         attrs = super().build_attrs(base_attrs, extra_attrs=extra_attrs)
-        attrs.setdefault('class', '')
-        attrs.update({
-            'data-theme': 'admin-autocomplete',
-            'data-placeholder': '',  # Allows clearing of the input.
-            'class': attrs['class'] + (' ' if attrs['class'] else '') + 'admin-autocomplete',
-        })
+        attrs.setdefault("class", "")
+        attrs.update(
+            {
+                "data-theme": "admin-autocomplete",
+                "data-placeholder": "",  # Allows clearing of the input.
+                "class": attrs["class"]
+                + (" " if attrs["class"] else "")
+                + "admin-autocomplete",
+            }
+        )
         return attrs
 
     def render(self, name, value, attrs=None, renderer=None):
@@ -55,8 +59,9 @@ class AdminAutocompleteSelectWidget(forms.Select):
         # Reuse the AutocompleteMixin's media files
         return self.base_mixin.media
 
+
 class AdminAutocompleteSelectMultipleWidget(forms.SelectMultiple):
-    url_name = '%s:autocomplete'
+    url_name = "%s:autocomplete"
 
     def __init__(self, choices=(), attrs=None):
         super().__init__(attrs=attrs)
@@ -72,12 +77,16 @@ class AdminAutocompleteSelectMultipleWidget(forms.SelectMultiple):
         https://select2.org/configuration/data-attributes#nested-subkey-options
         """
         attrs = super().build_attrs(base_attrs, extra_attrs=extra_attrs)
-        attrs.setdefault('class', '')
-        attrs.update({
-            'data-theme': 'admin-autocomplete',
-            'data-placeholder': '',  # Allows clearing of the input.
-            'class': attrs['class'] + (' ' if attrs['class'] else '') + 'admin-autocomplete',
-        })
+        attrs.setdefault("class", "")
+        attrs.update(
+            {
+                "data-theme": "admin-autocomplete",
+                "data-placeholder": "",  # Allows clearing of the input.
+                "class": attrs["class"]
+                + (" " if attrs["class"] else "")
+                + "admin-autocomplete",
+            }
+        )
         return attrs
 
     def render(self, name, value, attrs=None, renderer=None):

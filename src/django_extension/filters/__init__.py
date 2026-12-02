@@ -13,16 +13,14 @@ from .id import IDFilter
 
 __all__ = [
     # filters
-    'IDFilter',
-
-    'ModelFilter',
-    'get_boolean_query_param',
-    'ExtendedFilterSet',
+    "IDFilter",
+    "ModelFilter",
+    "get_boolean_query_param",
+    "ExtendedFilterSet",
 ]
 
-class ModelFilter(
-    filters.BaseFilterBackend
-):
+
+class ModelFilter(filters.BaseFilterBackend):
     """Common filter for model filters"""
 
     def filter_queryset(self, request: Request, queryset, view):
@@ -47,6 +45,7 @@ class ModelFilter(
                 continue
         return queryset.distinct()
 
+
 def get_boolean_query_param(request: Request, label: str) -> Optional[bool]:
     """Recover boolean query param as bool"""
     param = request.query_params.get(label)
@@ -57,6 +56,7 @@ def get_boolean_query_param(request: Request, label: str) -> Optional[bool]:
     if isinstance(param, str):
         return param.lower() == "true"
     return False
+
 
 class ExtendedFilterSet(FilterSet):
     """Extend FilterSet with custom filters"""

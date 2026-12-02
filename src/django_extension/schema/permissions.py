@@ -8,6 +8,7 @@ from .errors import UnauthorizedError, ForbiddenError
 
 logger = logging.getLogger(__name__)
 
+
 class GraphQLPermissions(Enum):
     """GraphQL access permission"""
 
@@ -24,7 +25,7 @@ class GraphQLResolve:
 
     def __call__(self, fn, *args, **kwargs):
         def wrapper(*args, **kwargs):
-            info: Optional[GraphQLResolveInfo] = None
+            info: GraphQLResolveInfo | None = None
             if "info" in kwargs:
                 info = kwargs["info"]
             else:
@@ -37,7 +38,6 @@ class GraphQLResolve:
             try:
                 return fn(*args, **kwargs)
             except Exception as e:
-
                 if isinstance(e, GraphQLError):
                     raise e
 
@@ -49,7 +49,7 @@ class GraphQLResolve:
 
         return wrapper
 
-    def check_permission(self, user = None):
+    def check_permission(self, user=None):
         """Check user responds to the given permission"""
         if self.permission in [
             GraphQLPermissions.AUTHENTICATED,

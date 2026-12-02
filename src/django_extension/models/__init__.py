@@ -5,12 +5,10 @@ from .queryset import ExtendedQuerySet
 
 __all__ = [
     # Constraint
-    'NoSelfParentConstraint',
-
+    "NoSelfParentConstraint",
     # QuerySet
-    'ExtendedQuerySet',
-
-    'ExtendedEnum',
+    "ExtendedQuerySet",
+    "ExtendedEnum",
 ]
 
 

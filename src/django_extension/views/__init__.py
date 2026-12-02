@@ -2,7 +2,11 @@ import logging
 
 from graphene_django.views import GraphQLView
 from rest_framework import permissions
-from rest_framework.decorators import permission_classes, authentication_classes, api_view
+from rest_framework.decorators import (
+    permission_classes,
+    authentication_classes,
+    api_view,
+)
 from rest_framework.request import Request
 from rest_framework.settings import api_settings
 from rest_framework.authentication import SessionAuthentication
@@ -13,13 +17,11 @@ from .renderer import CSVRenderer
 logger = logging.getLogger(__name__)
 
 __all__ = [
-    'DRFAuthenticatedGraphQLView',
-
+    "DRFAuthenticatedGraphQLView",
     # Authentication
-    'BearerTokenAuthentication',
-
+    "BearerTokenAuthentication",
     # Renderer
-    'CSVRenderer',
+    "CSVRenderer",
 ]
 
 
@@ -32,6 +34,7 @@ def _get_graphql_authentication_classes():
         CsrfExemptSessionAuthentication if cls is SessionAuthentication else cls
         for cls in api_settings.DEFAULT_AUTHENTICATION_CLASSES
     ]
+
 
 class DRFAuthenticatedGraphQLView(GraphQLView):
     """Allow GraphQL to handle REST authenticated users"""
