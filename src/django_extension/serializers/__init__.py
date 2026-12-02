@@ -8,11 +8,9 @@ from .fields import (
 
 __all__ = [
     # Fields
-    'EnumField',
-
+    "EnumField",
     # serializers
-    'SimpleSerializer'
-    'ListSerializer'
+    "SimpleSerializerListSerializer",
 ]
 
 
@@ -22,6 +20,7 @@ class SimpleSerializer(serializers.ModelSerializer):
     class Meta:
         model = None
         fields = "__all__"
+
 
 class ListSerializer(serializers.ListSerializer):
     """Default list serializer -> will update corresponding ids,
@@ -33,7 +32,7 @@ class ListSerializer(serializers.ListSerializer):
 
     @transaction.atomic()
     def update(self, instance: QuerySet, validated_data: list[dict]):
-        serializer_list: [Serializer] = []
+        serializer_list: list[serializers.Serializer] = []
         for data in validated_data:
             serializer_data = self.get_serializer_data(data)
             if "id" in data and data["id"] is not None:
@@ -50,7 +49,7 @@ class ListSerializer(serializers.ListSerializer):
             serializer_list.append(
                 self.child.__class__(data=serializer_data, context=self.context)
             )
-        serializer: Serializer
+        serializer: serializers.Serializer
         for serializer in serializer_list:
             serializer.is_valid(raise_exception=True)
 
@@ -60,4 +59,3 @@ class ListSerializer(serializers.ListSerializer):
             result_instances.append(serializer.instance)
         instance.exclude(id__in=[r.id for r in result_instances]).delete()
         return result_instances
-

@@ -7,7 +7,6 @@ __all__ = ["ExtendedTestCase"]
 
 
 class ExtendedTestCase(GraphQLTestCase, APITestCase):
-
     username = None
 
     def setUp(self):

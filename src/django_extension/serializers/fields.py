@@ -1,8 +1,9 @@
 from rest_framework import serializers
 
 __all__ = [
-    'EnumField',
+    "EnumField",
 ]
+
 
 class EnumField(serializers.ChoiceField):
     """Serializer for enums"""
