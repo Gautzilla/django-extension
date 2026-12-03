@@ -3,8 +3,9 @@ from django.core.exceptions import ObjectDoesNotExist
 from django_extension.schema.errors import NotFoundError, ForbiddenError
 
 __all__ = [
-    'ExtendedQuerySet',
+    "ExtendedQuerySet",
 ]
+
 
 class ExtendedQuerySet(models.QuerySet):
     def filter_viewable_by(self, user, **kwargs):

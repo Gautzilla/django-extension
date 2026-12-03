@@ -3,7 +3,7 @@ from .model import ExtendedModelFormMutation
 from .list import ListSerializerMutation
 
 __all__ = [
-    'ModelDeleteMutation',
-    'ExtendedModelFormMutation',
-    'ListSerializerMutation',
+    "ModelDeleteMutation",
+    "ExtendedModelFormMutation",
+    "ListSerializerMutation",
 ]

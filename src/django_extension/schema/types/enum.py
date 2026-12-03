@@ -1,9 +1,9 @@
 import graphene
 
-__all__ = ['ExtendedEnumType', 'get_global_enum_registry']
+__all__ = ["ExtendedEnumType", "get_global_enum_registry"]
+
 
 class ExtendedEnumType(graphene.Enum):
-
     mapping = {}
 
     class Meta:
@@ -24,15 +24,14 @@ class ExtendedEnumType(graphene.Enum):
 
 
 class EnumRegistry:
-
     def __init__(self):
         self._registry = {}
 
     def register(self, cls, enum):
 
-        assert issubclass(
-            cls, ExtendedEnumType
-        ), f'Only ExtendedEnumType can be registered, received "{cls.__name__}"'
+        assert issubclass(cls, ExtendedEnumType), (
+            f'Only ExtendedEnumType can be registered, received "{cls.__name__}"'
+        )
         if not getattr(cls._meta, "skip_registry", False):
             self._registry[enum] = cls
 

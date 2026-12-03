@@ -1,7 +1,7 @@
 from rest_framework.renderers import BaseRenderer
 
 __all__ = [
-    'CSVRenderer',
+    "CSVRenderer",
 ]
 
 

@@ -1,6 +1,7 @@
 from graphene import relay
 
-__all__ = ['ExtendedInterface']
+__all__ = ["ExtendedInterface"]
+
 
 class ExtendedInterface(relay.Node):
     """

@@ -2,9 +2,8 @@ from .enum import ExtendedEnumType
 
 __all__ = [
     # Enum
-    'ExtendedEnumType',
-
-    'ExtendedNode',
+    "ExtendedEnumType",
+    "ExtendedNode",
 ]
 
 from django.db.models import QuerySet
@@ -21,14 +20,43 @@ class ExtendedNode(DjangoObjectType):
         abstract = True
 
     @classmethod
-    def __init_subclass_with_meta__(cls, model=None, registry=None, skip_registry=False, only_fields=None, fields=None,
-                                    exclude_fields=None, exclude=None, filter_fields=None, filterset_class=None,
-                                    connection=None, connection_class=None, use_connection=None, interfaces=(),
-                                    convert_choices_to_enum=None, _meta=None, **options):
-        super().__init_subclass_with_meta__(model, registry, skip_registry, only_fields, fields, exclude_fields,
-                                            exclude, filter_fields, filterset_class, connection, connection_class,
-                                            use_connection, interfaces + (ExtendedInterface,), convert_choices_to_enum,
-                                            _meta, **options)
+    def __init_subclass_with_meta__(
+        cls,
+        model=None,
+        registry=None,
+        skip_registry=False,
+        only_fields=None,
+        fields=None,
+        exclude_fields=None,
+        exclude=None,
+        filter_fields=None,
+        filterset_class=None,
+        connection=None,
+        connection_class=None,
+        use_connection=None,
+        interfaces=(),
+        convert_choices_to_enum=None,
+        _meta=None,
+        **options,
+    ):
+        super().__init_subclass_with_meta__(
+            model,
+            registry,
+            skip_registry,
+            only_fields,
+            fields,
+            exclude_fields,
+            exclude,
+            filter_fields,
+            filterset_class,
+            connection,
+            connection_class,
+            use_connection,
+            interfaces + (ExtendedInterface,),
+            convert_choices_to_enum,
+            _meta,
+            **options,
+        )
 
     @classmethod
     def resolve_queryset(cls, queryset: QuerySet, info: GraphQLResolveInfo):

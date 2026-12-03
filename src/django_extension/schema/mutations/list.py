@@ -19,11 +19,11 @@ from graphene_django.types import ErrorType
 from rest_framework import serializers
 from rest_framework.serializers import BaseSerializer
 
-__all__ = ['ListSerializerMutation']
+__all__ = ["ListSerializerMutation"]
 
 
 def convert_serializer_field(
-        field, is_input=True, convert_choices_to_enum=True, force_optional=False
+    field, is_input=True, convert_choices_to_enum=True, force_optional=False
 ):
     """
     Converts a django rest frameworks field to a graphql field
@@ -38,7 +38,6 @@ def convert_serializer_field(
         graphql_type = enum_registry.get_type_for_enum(field.enum)
     else:
         graphql_type = get_graphene_type_from_serializer_field(field)
-
 
     args = []
     kwargs = {
@@ -97,13 +96,13 @@ convert_serializer_to_input_type.cache = {}
 
 
 def fields_for_serializer(
-        serializer,
-        only_fields,
-        exclude_fields,
-        is_input=False,
-        convert_choices_to_enum=True,
-        lookup_field=None,
-        optional_fields=(),
+    serializer,
+    only_fields,
+    exclude_fields,
+    is_input=False,
+    convert_choices_to_enum=True,
+    lookup_field=None,
+    optional_fields=(),
 ):
     fields = OrderedDict()
     for name, field in serializer.fields.items():
@@ -147,17 +146,17 @@ class ListSerializerMutation(ClientIDMutation):
 
     @classmethod
     def __init_subclass_with_meta__(
-            cls,
-            lookup_field=None,
-            serializer_class=None,
-            model_class=None,
-            model_operations=("create", "update"),
-            only_fields=(),
-            exclude_fields=(),
-            convert_choices_to_enum=False,
-            _meta=None,
-            optional_fields=(),
-            **options,
+        cls,
+        lookup_field=None,
+        serializer_class=None,
+        model_class=None,
+        model_operations=("create", "update"),
+        only_fields=(),
+        exclude_fields=(),
+        convert_choices_to_enum=False,
+        _meta=None,
+        optional_fields=(),
+        **options,
     ):
         if not serializer_class:
             # pylint: disable=broad-exception-raised
