@@ -1,5 +1,5 @@
 [project]
-name = "django-extension"
+name = "django-sidekit"
 version = "1.1.0"
 description = "Extended class for Django usage"
 authors = [{ name = "Elodie Morin", email = "elodie.morin@ensta-bretagne.fr" }]
